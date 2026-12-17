@@ -178,7 +178,7 @@ h2.title{font-family:"Noto Serif",serif;font-weight:900;font-size:clamp(31px,4.8
 .card.archival:hover img{transform:none}
 .tl-photos{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#171310}
 .tl-photos figure{margin:0;display:flex;flex-direction:column}
-.tl-photos img{height:285px;min-height:0;object-fit:contain;background:#171310}
+.tl-photos img{height:205px;min-height:0;object-fit:contain;background:#171310}
 .tl-photos figcaption{flex:1;font-size:12.5px;line-height:1.45;color:#3d2f20;background:#fff8e8;padding:10px 13px;border-top:3px solid var(--gold)}
 .flip{height:365px}
 .face.front{justify-content:flex-start;padding:16px}
@@ -193,12 +193,17 @@ h2.title{font-family:"Noto Serif",serif;font-weight:900;font-size:clamp(31px,4.8
 .campaign h3{font-family:"Noto Serif",serif;font-size:clamp(24px,3vw,34px);color:var(--gold-soft);line-height:1.25;margin-bottom:12px}
 .campaign p{font-size:16px;line-height:1.65}
 .campaign figure{margin:0;background:#fff;border-radius:16px;overflow:hidden}
-.campaign img{width:100%;height:285px;object-fit:contain;background:#171310;display:block}
+.campaign img{width:100%;height:auto;max-height:330px;object-fit:contain;object-position:center;background:#171310;display:block}
 .campaign figcaption{color:#3d2f20;background:#fff8e8;font-size:12.5px;line-height:1.45;padding:10px 13px}
-.cover-credit{position:absolute;right:14px;bottom:12px;z-index:3;color:#fff;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:999px;font-size:11.5px}
+.cover-credit{position:absolute;right:14px;top:88px;z-index:3;color:#fff;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:999px;font-size:11.5px}
 .sources{margin-top:24px;color:var(--muted);font-size:13.5px;position:relative;line-height:1.65}
 .sources a{color:var(--green-dark);font-weight:700}
-@media(max-width:900px){.tl-photos,.campaign{grid-template-columns:1fr}.tl-photos img{height:250px}}
+#dau-an .cards{grid-template-columns:repeat(4,1fr)}
+#bo-doi .cards{grid-template-columns:repeat(3,1fr)}
+.flip-grid{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){#dau-an .cards{grid-template-columns:repeat(2,1fr)}#bo-doi .cards{grid-template-columns:repeat(2,1fr)}.flip-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.campaign{grid-template-columns:1fr}.tl-photos img{height:190px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){#dau-an .cards,#bo-doi .cards,.flip-grid,.tl-photos{grid-template-columns:1fr}.tl-photos img{height:240px}.cover-credit{top:76px;right:8px;left:8px;text-align:center}}
 
 /* Trắc nghiệm */
 .quiz{background:linear-gradient(160deg,#fff,#fff0d2);border:2.5px dashed var(--gold);border-radius:var(--radius);padding:clamp(26px,4vw,44px);margin-top:36px;box-shadow:var(--shadow)}
@@ -449,7 +454,7 @@ body.presenting .reveal{opacity:1;transform:none}
   <div class="rule"></div>
   <div class="gallery reveal">
     <figure onclick="openLightbox(this)"><img src="assets/tu-lieu/1944-tuyen-the.jpg" alt="Võ Nguyên Giáp đọc Lời Tuyên thệ ngày 22/12/1944"><figcaption>Đồng chí Võ Nguyên Giáp đọc Lời Tuyên thệ trong ngày thành lập Đội Việt Nam Tuyên truyền Giải phóng quân, 22/12/1944. <b>Ảnh tư liệu TTXVN.</b></figcaption></figure>
-    <figure onclick="openLightbox(this)"><img src="assets/tu-lieu/1946-phao-dai-lang.jpg" alt="Pháo đài Láng năm 1946"><figcaption>Pháo đài Láng, nơi nổ phát súng đầu tiên báo hiệu Toàn quốc kháng chiến đêm 19/12/1946. <b>Nguồn ảnh: Viện Thông tin Khoa học Xã hội Việt Nam.</b></figcaption></figure>
+    <figure onclick="openLightbox(this)"><img src="assets/tu-lieu/1946-phao-dai-lang.jpg" alt="Pháo đài Láng năm 1946"><figcaption>Một khẩu đội pháo của Vệ Quốc đoàn tại trận địa Pháo đài Láng, tháng 12/1946. <b>Ảnh tư liệu TTXVN.</b></figcaption></figure>
     <figure onclick="openLightbox(this)"><img src="assets/tu-lieu/1954-keo-phao.jpg" alt="Bộ đội kéo pháo vào Điện Biên Phủ"><figcaption>Bộ đội kéo pháo nặng vượt núi, xuyên rừng vào mặt trận Điện Biên Phủ. <b>Ảnh tư liệu TTXVN.</b></figcaption></figure>
     <figure onclick="openLightbox(this)"><img src="assets/tu-lieu/1954-co-chien-thang.jpg" alt="Cờ chiến thắng Điện Biên Phủ"><figcaption>Chiều 7/5/1954, cờ “Quyết chiến – Quyết thắng” trên nóc hầm tướng De Castries. <b>Ảnh tư liệu TTXVN.</b></figcaption></figure>
     <figure onclick="openLightbox(this)"><img src="assets/tu-lieu/1975-xe-tang.jpg" alt="Xe tăng tiến vào Dinh Độc Lập"><figcaption>Xe tăng 846 của Quân giải phóng tiến vào Dinh Độc Lập trưa 30/4/1975. <b>Ảnh: Trần Mai Hưởng/TTXVN.</b></figcaption></figure>
@@ -514,7 +519,7 @@ body.presenting .reveal{opacity:1;transform:none}
       <div class="credit"><span>Trường</span><p>TH-THCS Phan Đình Phùng, xã Krông Á</p></div>
       <div class="credit"><span>Chủ đề</span><p>Tự hào truyền thống Quân đội nhân dân Việt Nam</p></div>
     </div>
-    <p class="sources"><b>Nguồn ảnh tư liệu:</b> TTXVN (Võ Nguyên Giáp đọc Lời Tuyên thệ 22/12/1944; Điện Biên Phủ; Phan Đình Giót; Tô Vĩnh Diện; Võ Nguyên Giáp; Trường Sa); Trần Mai Hưởng/TTXVN (xe tăng 846 tại Dinh Độc Lập, 30/4/1975); Viện Thông tin Khoa học Xã hội Việt Nam (Pháo đài Láng); Báo Quân đội nhân dân (bữa cơm trước trận Phai Khắt); Bảo tàng Lịch sử Quốc gia (chân dung phục dựng Bế Văn Đàn); Xuân Diện (bộ đội giúp dân Quảng Trị); Văn Hiếu/Báo Biên phòng (Chiến dịch 500 ngày đêm). Ảnh tư liệu được giữ nguyên bố cục, nội dung; chỉ tăng nét/độ tương phản nhẹ và nén dung lượng để đăng web. Tham khảo: <a href="https://nvsk.vnanet.vn/chien-thang-dien-bien-phu-thang-loi-cua-ban-linh-va-tri-tue-viet-nam-1-112282.vna" target="_blank" rel="noopener">TTXVN – Điện Biên Phủ</a>; <a href="https://baotintuc.vn/ve-buc-anh-xe-tang-tien-vao-dinh-doc-lap-post342318.html" target="_blank" rel="noopener">Báo Tin Tức – ảnh xe tăng 30/4/1975</a>; <a href="https://www.bienphong.com.vn/phat-huy-suc-manh-tong-hop-trong-tim-kiem-quy-tap-va-xac-dinh-danh-tinh-hai-cot-liet-si-post510583.html" target="_blank" rel="noopener">Báo Biên phòng – Chiến dịch 500 ngày đêm</a>; <a href="https://www.qdnd.vn/ho-so-su-kien/70-nam-quan-doi-nhan-dan-viet-nam-anh-hung/phai-khat-na-ngan-tran-dau-danh-thang-261470" target="_blank" rel="noopener">Báo Quân đội nhân dân – Phai Khắt, Nà Ngần</a>; <a href="https://www.qdnd.vn/xa-hoi/chien-dich-500-ngay-dem-tri-an-liet-si/thap-sang-hanh-trinh-tro-ve-cua-cac-anh-hung-liet-si-1048658" target="_blank" rel="noopener">Báo Quân đội nhân dân – Chiến dịch 500 ngày đêm</a>.</p>
+    <p class="sources"><b>Nguồn ảnh tư liệu:</b> TTXVN (Võ Nguyên Giáp đọc Lời Tuyên thệ 22/12/1944; Điện Biên Phủ; Phan Đình Giót; Tô Vĩnh Diện; Võ Nguyên Giáp; Trường Sa); Trần Mai Hưởng/TTXVN (xe tăng 846 tại Dinh Độc Lập, 30/4/1975); TTXVN (khẩu đội pháo tại Pháo đài Láng); Báo Quân đội nhân dân (bữa cơm trước trận Phai Khắt); Bảo tàng Lịch sử Quốc gia (chân dung phục dựng Bế Văn Đàn); Xuân Diện (bộ đội giúp dân Quảng Trị); Văn Hiếu/Báo Biên phòng (Chiến dịch 500 ngày đêm). Ảnh tư liệu được giữ nguyên bố cục, nội dung; chỉ tăng nét/độ tương phản nhẹ và nén dung lượng để đăng web. Tham khảo: <a href="https://nvsk.vnanet.vn/chien-thang-dien-bien-phu-thang-loi-cua-ban-linh-va-tri-tue-viet-nam-1-112282.vna" target="_blank" rel="noopener">TTXVN – Điện Biên Phủ</a>; <a href="https://baotintuc.vn/ve-buc-anh-xe-tang-tien-vao-dinh-doc-lap-post342318.html" target="_blank" rel="noopener">Báo Tin Tức – ảnh xe tăng 30/4/1975</a>; <a href="https://www.bienphong.com.vn/phat-huy-suc-manh-tong-hop-trong-tim-kiem-quy-tap-va-xac-dinh-danh-tinh-hai-cot-liet-si-post510583.html" target="_blank" rel="noopener">Báo Biên phòng – Chiến dịch 500 ngày đêm</a>; <a href="https://www.qdnd.vn/ho-so-su-kien/70-nam-quan-doi-nhan-dan-viet-nam-anh-hung/phai-khat-na-ngan-tran-dau-danh-thang-261470" target="_blank" rel="noopener">Báo Quân đội nhân dân – Phai Khắt, Nà Ngần</a>; <a href="https://www.qdnd.vn/xa-hoi/chien-dich-500-ngay-dem-tri-an-liet-si/thap-sang-hanh-trinh-tro-ve-cua-cac-anh-hung-liet-si-1048658" target="_blank" rel="noopener">Báo Quân đội nhân dân – Chiến dịch 500 ngày đêm</a>.</p>
   </div>
 </section>
 
@@ -635,7 +640,7 @@ var TIMELINE=[
  {year:'1946',title:'Vệ quốc đoàn — quân đội của nước độc lập',
   text:'Sau Cách mạng tháng Tám, lực lượng vũ trang được thống nhất thành Vệ quốc đoàn, rồi Quân đội quốc gia Việt Nam, sẵn sàng bước vào cuộc kháng chiến chống thực dân Pháp với lời thề “Quyết tử cho Tổ quốc quyết sinh”.',
   photos:[
-   {img:'assets/tu-lieu/1946-phao-dai-lang.jpg',cap:'Pháo đài Láng, nơi nổ phát súng đầu tiên báo hiệu Toàn quốc kháng chiến đêm 19/12/1946. Nguồn ảnh: Viện Thông tin Khoa học Xã hội Việt Nam.'},
+   {img:'assets/tu-lieu/1946-phao-dai-lang.jpg',cap:'Một khẩu đội pháo của Vệ Quốc đoàn tại trận địa Pháo đài Láng, tháng 12/1946 — nơi nổ phát súng đầu tiên báo hiệu Toàn quốc kháng chiến đêm 19/12/1946. Ảnh tư liệu TTXVN.'},
    {img:'assets/tu-lieu/1946-tu-ve.jpg',cap:'Tự vệ chiến đấu Hoàng Diệu ôm bom ba càng, sẵn sàng tiêu diệt xe tăng địch trên đường phố Hà Nội trong những ngày đầu Toàn quốc kháng chiến. Ảnh tư liệu TTXVN.'}]},
  {year:'1954',title:'Điện Biên Phủ “lừng lẫy năm châu”',
   text:'Sau 56 ngày đêm “khoét núi, ngủ hầm, mưa dầm, cơm vắt”, quân và dân ta làm nên chiến thắng Điện Biên Phủ chấn động địa cầu, buộc thực dân Pháp ký Hiệp định Giơ-ne-vơ, lập lại hòa bình ở Đông Dương.',
