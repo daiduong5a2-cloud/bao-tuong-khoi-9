@@ -817,7 +817,7 @@ function renderWishes(){
 }
 renderWishes();
 // Kiểm soát nội dung tường lời chúc: chặn xuyên tạc/giễu cợt/quấy rối/thô tục, cảnh cáo lần 2, khóa lần 3
-var WISH_BAD=['xuyen tac','lat do','phan dong','chong pha dang','chong dang','dang cong san viet nam la','doc tai','tham nhung he thong','ban nuoc','hai nuoc','nguy quan','nguy quyen','cong san an','tuyen truyen chong','bieu tinh chong','pha hoai','khung bo','giet','chem','danh nhau','quay roi','spam','lua dao','ca do','ca cuoc','sex','khieu dam','dm','dmm','vcl','vl','clgt','dit','lon','cac','buoi','deo','me may','bo may','cho chet','ngu nhu','do ngu','thang ngu','con dien','do dien','mat day','vo hoc','khon nan','suc vat','cho de','heo nai'];
+var WISH_BAD=['xuyen tac','lat do','phan dong','chong pha dang','chong dang','dang cong san viet nam la','doc tai','tham nhung he thong','ban nuoc','hai nuoc','nguy quan','nguy quyen','cong san an','tuyen truyen chong','bieu tinh chong','pha hoai','khung bo','giet','chem','danh nhau','quay roi','spam','lua dao','ca do','ca cuoc','sex','khieu dam','me may','bo may','cho chet','ngu nhu','do ngu','thang ngu','con dien','do dien','mat day','vo hoc','khon nan','suc vat','cho de','heo nai'];
 function wishNorm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
 function wishViolations(){try{return parseInt(localStorage.getItem('loi-chuc-vi-pham')||'0',10)||0}catch(e){return 0}}
 function wishAlert(msg,level){
@@ -839,7 +839,7 @@ document.getElementById('wish-form').addEventListener('submit',function(e){
   var text=document.getElementById('wish-text').value.trim();
   if(!name||!text)return;
   var hay=' '+wishNorm(name+' '+text)+' ';
-  var bad=WISH_BAD.some(function(w){return hay.indexOf(' '+w+' ')>=0||hay.indexOf(' '+w)>=0&&w.length>4});
+  var bad=WISH_BAD.some(function(w){return hay.indexOf(' '+w+' ')>=0});
   var hasLink=/(https?:|www\.|\.com|\.vn|\.net|zalo|facebook|tiktok)/i.test(text);
   if(bad||hasLink){
     var n=wishViolations()+1;
