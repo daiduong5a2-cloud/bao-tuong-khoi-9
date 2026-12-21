@@ -311,6 +311,7 @@ body.presenting .reveal{opacity:1;transform:none}
     <div class="cover-actions">
       <a class="btn btn-gold" href="#loi-ngo">Đọc báo ngay ↓</a>
       <button class="btn btn-red" onclick="startPresent()">▶ Trình chiếu có lời dẫn</button>
+      <button class="btn btn-gold" id="music-btn-cover" onclick="toggleMusic()">🎵 Nhạc nền: Hát Mãi Khúc Quân Hành</button>
       <div class="countdown" id="countdown">Đang đếm ngược tới ngày 22/12…</div>
     </div>
   </div>
@@ -531,7 +532,14 @@ body.presenting .reveal{opacity:1;transform:none}
   <p class="big">★ Sao Vàng Tuổi Trẻ ★</p>
   <p>Báo tường điện tử Khối 9 — Trường TH-THCS Phan Đình Phùng, xã Krông Á, tỉnh Đắk Lắk<br>
   Chào mừng kỷ niệm 82 năm Ngày thành lập Quân đội nhân dân Việt Nam (22/12/1944 – 22/12/2026)</p>
+  <p style="font-size:13px;opacity:.85">Nhạc nền: “Hát Mãi Khúc Quân Hành” — nghệ sĩ Nhạc Không Lời, cung cấp bởi RIAV. Bản quyền thuộc về <a href="https://zingmp3.vn/bai-hat/Hat-Mai-Khuc-Quan-Hanh-Nhac-Khong-Loi/o46jbXMbqUqO.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Zing MP3</a>.</p>
 </footer>
+
+<div id="music-panel" style="display:none;position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:95;width:min(660px,94vw);background:rgba(30,18,8,.94);border:2px solid var(--gold);border-radius:18px;padding:12px;box-shadow:0 18px 44px rgba(0,0,0,.5)">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;font-weight:800;margin-bottom:8px"><span>🎵 Nhạc nền: Hát Mãi Khúc Quân Hành (nhạc không lời)</span><button onclick="toggleMusic()" style="border:none;cursor:pointer;border-radius:999px;padding:6px 14px;font-weight:800;background:#fff;color:#5a3400">✕ Tắt nhạc</button></div>
+  <iframe id="music-frame" scrolling="no" width="100%" height="180" frameborder="0" allowfullscreen="true" allow="autoplay" title="Hát Mãi Khúc Quân Hành — Zing MP3" style="border-radius:12px;background:#fff"></iframe>
+  <p style="color:#ffe9b0;font-size:13px;margin:8px 2px 0">Nguồn: <a href="https://zingmp3.vn/bai-hat/Hat-Mai-Khuc-Quan-Hanh-Nhac-Khong-Loi/o46jbXMbqUqO.html" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Zing MP3</a> — “Hát Mãi Khúc Quân Hành”, nghệ sĩ Nhạc Không Lời, cung cấp bởi RIAV. Bản quyền thuộc về Zing MP3.</p>
+</div>
 
 <div class="present-bar">
   <button onclick="moveSlide(-1)">← Trước</button>
@@ -764,25 +772,21 @@ function openLightbox(fig){
   document.getElementById('lightbox').classList.add('open');
 }
 
-// Nhạc nền nhẹ tự tạo bằng WebAudio (không dùng nhạc có bản quyền)
-var audioCtx=null,musicTimer=null,musicOn=false;
+// Nhạc nền: Hát Mãi Khúc Quân Hành (nhúng chính thức từ Zing MP3, ghi nguồn/bản quyền)
+var musicOn=false;
 function toggleMusic(){
-  var btn=document.getElementById('music-btn');
-  if(musicOn){clearInterval(musicTimer);musicOn=false;btn.classList.remove('on');btn.textContent='🎵 Nhạc nền';return}
-  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-  audioCtx.resume();musicOn=true;btn.classList.add('on');btn.textContent='🎵 Đang phát';
-  var notes=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,659.25,783.99,880,783.99,659.25,587.33,523.25],i=0;
-  function playNote(){
-    if(!musicOn)return;
-    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
-    o.type='sine';o.frequency.value=notes[i%notes.length];i++;
-    g.gain.setValueAtTime(0,audioCtx.currentTime);
-    g.gain.linearRampToValueAtTime(.055,audioCtx.currentTime+.08);
-    g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+1.15);
-    o.connect(g);g.connect(audioCtx.destination);
-    o.start();o.stop(audioCtx.currentTime+1.2);
-  }
-  playNote();musicTimer=setInterval(playNote,620);
+  var panel=document.getElementById('music-panel'),frame=document.getElementById('music-frame');
+  var btns=[document.getElementById('music-btn'),document.getElementById('music-btn-cover')];
+  if(musicOn){musicOn=false;panel.style.display='none';frame.removeAttribute('src');
+    btns.forEach(function(b){if(b){b.classList.remove('on');}});
+    document.getElementById('music-btn').textContent='🎵 Nhạc nền';
+    var bc=document.getElementById('music-btn-cover');if(bc)bc.textContent='🎵 Nhạc nền: Hát Mãi Khúc Quân Hành';
+    return}
+  musicOn=true;panel.style.display='block';
+  frame.src='https://zingmp3.vn/embed/song/o46jbXMbqUqO?start=true';
+  btns.forEach(function(b){if(b)b.classList.add('on')});
+  document.getElementById('music-btn').textContent='🎵 Đang phát nhạc nền';
+  var bc2=document.getElementById('music-btn-cover');if(bc2)bc2.textContent='🎵 Đang phát nhạc nền';
 }
 
 // Trình chiếu 9 trang + lời dẫn tự động (quay video nộp dự thi)
