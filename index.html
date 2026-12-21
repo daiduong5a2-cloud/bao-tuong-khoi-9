@@ -534,8 +534,10 @@ body.presenting .reveal{opacity:1;transform:none}
   <form class="wish-form" id="wish-form">
     <input id="wish-name" maxlength="40" placeholder="Tên của bạn (ví dụ: Minh Anh — 9A)" required>
     <input id="wish-text" maxlength="160" placeholder="Lời chúc gửi các chú bộ đội…" required>
-    <button class="btn btn-red" type="submit">Gửi lời chúc ★</button>
+    <button class="btn btn-red" type="submit" id="wish-submit">Gửi lời chúc ★</button>
   </form>
+  <p style="margin-top:12px;font-size:13.5px;color:#6f6152">🛡️ Tường lời chúc được kiểm soát nội dung: chỉ đăng lời chúc tốt đẹp gửi các chú bộ đội. Nội dung xuyên tạc đường lối của Đảng, chính sách, pháp luật của Nhà nước, giễu cợt, quấy rối, quấy phá hoặc thô tục sẽ bị chặn và báo động; vi phạm lần 2 bị cảnh cáo, lần 3 bị khóa quyền tương tác.</p>
+  <div id="wish-alert" role="alert" style="display:none;margin-top:14px;padding:16px 18px;border-radius:16px;font-weight:700;line-height:1.55"></div>
 </section>
 
 <!-- TRANG 9 · HẬU TRƯỜNG LÀM BÁO -->
@@ -814,15 +816,47 @@ function renderWishes(){
   });
 }
 renderWishes();
+// Kiểm soát nội dung tường lời chúc: chặn xuyên tạc/giễu cợt/quấy rối/thô tục, cảnh cáo lần 2, khóa lần 3
+var WISH_BAD=['xuyen tac','lat do','phan dong','chong pha dang','chong dang','dang cong san viet nam la','doc tai','tham nhung he thong','ban nuoc','hai nuoc','nguy quan','nguy quyen','cong san an','tuyen truyen chong','bieu tinh chong','pha hoai','khung bo','giet','chem','danh nhau','quay roi','spam','lua dao','ca do','ca cuoc','sex','khieu dam','dm','dmm','vcl','vl','clgt','dit','lon','cac','buoi','deo','me may','bo may','cho chet','ngu nhu','do ngu','thang ngu','con dien','do dien','mat day','vo hoc','khon nan','suc vat','cho de','heo nai'];
+function wishNorm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function wishViolations(){try{return parseInt(localStorage.getItem('loi-chuc-vi-pham')||'0',10)||0}catch(e){return 0}}
+function wishAlert(msg,level){
+  var a=document.getElementById('wish-alert');a.style.display='block';a.textContent=msg;
+  if(level>=3){a.style.background='linear-gradient(135deg,#7d0a1e,#c8102e)';a.style.color='#fff';a.style.border='3px solid #ffd95e';a.style.animation='pulse 1s ease-in-out 6'}
+  else if(level===2){a.style.background='#fff3cd';a.style.color='#7d4a00';a.style.border='3px solid #f5b301';a.style.animation=''}
+  else{a.style.background='#fde8e8';a.style.color='#7d0a1e';a.style.border='2px solid #c8102e';a.style.animation=''}
+  a.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function wishLock(){
+  ['wish-name','wish-text','wish-submit'].forEach(function(id){var el=document.getElementById(id);if(el)el.disabled=true});
+  var b=document.getElementById('wish-submit');if(b)b.textContent='🔒 Đã khóa tương tác';
+}
+if(wishViolations()>=3){wishLock();wishAlert('🚨 BÁO ĐỘNG: Bạn đã vi phạm quy định tường lời chúc 3 lần. Quyền tương tác đã bị khóa trên thiết bị này.',3)}
 document.getElementById('wish-form').addEventListener('submit',function(e){
   e.preventDefault();
+  if(wishViolations()>=3){wishLock();wishAlert('🚨 BÁO ĐỘNG: Quyền tương tác đã bị khóa do vi phạm quy định 3 lần.',3);return}
   var name=document.getElementById('wish-name').value.trim();
   var text=document.getElementById('wish-text').value.trim();
   if(!name||!text)return;
+  var hay=' '+wishNorm(name+' '+text)+' ';
+  var bad=WISH_BAD.some(function(w){return hay.indexOf(' '+w+' ')>=0||hay.indexOf(' '+w)>=0&&w.length>4});
+  var hasLink=/(https?:|www\.|\.com|\.vn|\.net|zalo|facebook|tiktok)/i.test(text);
+  if(bad||hasLink){
+    var n=wishViolations()+1;
+    try{localStorage.setItem('loi-chuc-vi-pham',String(n))}catch(err){}
+    if(n>=3){wishLock();wishAlert('🚨 BÁO ĐỘNG: Nội dung vi phạm quy định lần 3 — xuyên tạc, giễu cợt, quấy rối, quấy phá hoặc thô tục đều không được phép trên tường lời chúc. Quyền tương tác của bạn đã bị khóa.',3)}
+    else if(n===2){wishAlert('⚠️ CẢNH CÁO LẦN 2: Nội dung vừa gửi vi phạm quy định và đã bị chặn. Nếu tiếp tục vi phạm lần 3, quyền tương tác sẽ bị khóa. Hãy gửi lời chúc tốt đẹp đến các chú bộ đội.',2)}
+    else{wishAlert('🚫 Nội dung đã bị chặn: tường lời chúc chỉ đăng lời chúc tốt đẹp gửi các chú bộ đội. Không xuyên tạc đường lối của Đảng, chính sách, pháp luật của Nhà nước; không giễu cợt, quấy rối, quấy phá hay dùng từ ngữ thô tục.',1)}
+    return;
+  }
   var mine=[];try{mine=JSON.parse(localStorage.getItem('loi-chuc-2212')||'[]')}catch(err){}
   mine.push({name:name,text:text});
   try{localStorage.setItem('loi-chuc-2212',JSON.stringify(mine))}catch(err){}
   renderWishes();e.target.reset();confetti(30);
+  wishAlert('★ Cảm ơn bạn! Lời chúc tốt đẹp đã được đăng lên tường lời chúc.',0);
+  document.getElementById('wish-alert').style.background='#e6f4ea';
+  document.getElementById('wish-alert').style.color='#1b5e20';
+  document.getElementById('wish-alert').style.border='2px solid #2e6b34';
 });
 
 // Xem tranh lớn
