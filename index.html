@@ -868,7 +868,7 @@ function toggleMusic(){
   btns.forEach(function(b){if(b){b.classList.add('on');b.textContent='🎵 Đang phát nhạc nền'}});
   var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
   musicCtx=new AC();
-  var notes=[392,440,494,587,494,440,392,330,392,440,494,440,392,0,330,0];
+  var notes=[523,659,784,1047,784,659,784,880,784,659,587,659,523,587,659,0,523,659,784,1047,1175,1047,880,784,659,784,880,784,659,587,523,0];
   var i=0;
   function playNote(){
     if(!musicOn||!musicCtx)return;
@@ -877,17 +877,17 @@ function toggleMusic(){
     var o=musicCtx.createOscillator(),g=musicCtx.createGain();
     o.type='triangle';o.frequency.value=f;
     g.gain.setValueAtTime(0.0001,musicCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.12,musicCtx.currentTime+0.05);
-    g.gain.exponentialRampToValueAtTime(0.0001,musicCtx.currentTime+0.85);
-    o.connect(g);g.connect(musicCtx.destination);o.start();o.stop(musicCtx.currentTime+0.9);
+    g.gain.exponentialRampToValueAtTime(0.16,musicCtx.currentTime+0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001,musicCtx.currentTime+0.42);
+    o.connect(g);g.connect(musicCtx.destination);o.start();o.stop(musicCtx.currentTime+0.45);
     var o2=musicCtx.createOscillator(),g2=musicCtx.createGain();
     o2.type='sine';o2.frequency.value=f/2;
     g2.gain.setValueAtTime(0.0001,musicCtx.currentTime);
     g2.gain.exponentialRampToValueAtTime(0.05,musicCtx.currentTime+0.05);
-    g2.gain.exponentialRampToValueAtTime(0.0001,musicCtx.currentTime+0.85);
-    o2.connect(g2);g2.connect(musicCtx.destination);o2.start();o2.stop(musicCtx.currentTime+0.9);
+    g2.gain.exponentialRampToValueAtTime(0.0001,musicCtx.currentTime+0.42);
+    o2.connect(g2);g2.connect(musicCtx.destination);o2.start();o2.stop(musicCtx.currentTime+0.45);
   }
-  playNote(); musicTimer=setInterval(playNote,620);
+  playNote(); musicTimer=setInterval(playNote,340);
 }
 
 // Trình chiếu 10 trang + lời dẫn tự động (quay video nộp dự thi)
