@@ -40,13 +40,13 @@ section,footer{position:relative;z-index:1}
 
 /* Thanh điều hướng */
 .topbar{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(255,246,230,.93);backdrop-filter:blur(12px);border-bottom:2px solid var(--line)}
-.topbar-in{max-width:1220px;margin:auto;display:flex;align-items:center;gap:14px;padding:9px 18px}
+.topbar-in{max-width:1400px;margin:auto;display:flex;align-items:center;gap:10px;padding:9px 16px}.topbar .btn{white-space:nowrap}section.page-slide{scroll-margin-top:84px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--red-dark);white-space:nowrap}
 .logo .star{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0344f,var(--red-dark));color:var(--gold-soft);display:grid;place-items:center;font-size:21px;box-shadow:0 8px 18px rgba(200,16,46,.4);animation:spinSlow 14s linear infinite}
 @keyframes spinSlow{to{transform:rotate(360deg)}}
 .logo small{display:block;font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.4px}
-nav.menu{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
-nav.menu a{padding:7px 12px;border-radius:999px;font-size:13.5px;font-weight:600;color:#5b4a35;transition:.2s}
+nav.menu{margin-left:auto;display:flex;gap:2px;flex-wrap:nowrap;justify-content:flex-end}
+nav.menu a{padding:7px 9px;border-radius:999px;font-size:12.5px;font-weight:700;color:#5b4a35;transition:.2s;white-space:nowrap}
 nav.menu a:hover,nav.menu a.on{background:var(--red);color:#fff}
 .btn{border:none;cursor:pointer;font-family:inherit;font-weight:800;border-radius:999px;padding:12px 24px;font-size:15px;transition:.2s;display:inline-flex;align-items:center;gap:8px}
 .btn-red{background:linear-gradient(135deg,var(--red),var(--red-dark));color:#fff;box-shadow:0 12px 26px rgba(200,16,46,.4)}
@@ -157,7 +157,7 @@ h2.title{font-family:"Noto Serif",serif;font-weight:900;font-size:clamp(31px,4.8
 .poem{background:linear-gradient(165deg,#5e0616,var(--red) 58%,#e0344f);color:#fff;border-radius:var(--radius);padding:clamp(28px,4vw,46px);box-shadow:var(--shadow);position:relative;overflow:hidden}
 .poem::before{content:"★";position:absolute;right:-16px;top:-34px;font-size:190px;color:rgba(255,217,94,.15);animation:spinSlow 40s linear infinite}
 .poem h3{font-family:"Noto Serif",serif;font-size:29px;color:var(--gold-soft);margin-bottom:18px;position:relative}
-.poem p{font-family:"Noto Serif",serif;font-style:italic;font-size:17.5px;line-height:1.9;margin-bottom:17px;position:relative}
+.poem p{font-family:"Noto Serif",serif;font-style:italic;font-size:16.5px;line-height:1.9;margin-bottom:17px;position:relative}
 .poem .author{font-style:normal;font-family:"Be Vietnam Pro",sans-serif;font-size:13.5px;font-weight:700;letter-spacing:.4px;opacity:.92}
 .essay p{margin-bottom:14px;text-align:justify;font-size:16.5px;position:relative}
 
@@ -181,7 +181,7 @@ h2.title{font-family:"Noto Serif",serif;font-weight:900;font-size:clamp(31px,4.8
 /* Ảnh tư liệu thật */
 .photo-cap{font-size:12.5px;line-height:1.45;color:#66543d;background:#fff8e8;border-top:1px solid var(--line);padding:9px 14px}
 .card.archival .imgwrap{height:235px;background:#171310}
-.card.archival img{object-fit:contain;padding:14px;box-sizing:border-box;background:#171310}
+.card.archival img{object-fit:cover;object-position:center 22%;padding:0;background:#f3e2c2}
 .card.archival:hover img{transform:none}
 .tl-photos{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff8e8;align-items:start}
 .tl-photos figure{margin:0;display:flex;flex-direction:column}
@@ -189,7 +189,7 @@ h2.title{font-family:"Noto Serif",serif;font-weight:900;font-size:clamp(31px,4.8
 .tl-photos figcaption{flex:1;font-size:12.5px;line-height:1.45;color:#3d2f20;background:#fff8e8;padding:10px 13px;border-top:3px solid var(--gold)}
 .flip{height:365px}
 .face.front{justify-content:flex-start;padding:16px}
-.face.front img{width:100%;height:185px;object-fit:contain;background:#171310;border-radius:14px}
+.face.front img{width:100%;height:185px;object-fit:cover;object-position:center 18%;background:#f3e2c2;border-radius:14px}
 .face.front .hero-cap{font-size:11.5px;line-height:1.4;opacity:.92;font-weight:500;margin-top:8px}
 .face.front::after{display:none}
 .gallery figure{background:#fff}
@@ -202,14 +202,14 @@ h2.title{font-family:"Noto Serif",serif;font-weight:900;font-size:clamp(31px,4.8
 .campaign figure{margin:0;background:#fff;border-radius:16px;overflow:hidden}
 .campaign img{width:100%;height:auto;max-height:340px;object-fit:contain;object-position:center;background:#171310;display:block;padding:18px;box-sizing:border-box}
 .campaign figcaption{color:#3d2f20;background:#fff8e8;font-size:12.5px;line-height:1.45;padding:10px 13px}
-.cover-credit{position:absolute;right:14px;top:88px;z-index:3;color:#fff;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:999px;font-size:11.5px}
+.cover-credit{position:absolute;right:14px;top:96px;z-index:3;color:#fff;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:999px;font-size:11.5px}
 .sources{margin-top:24px;color:var(--muted);font-size:13.5px;position:relative;line-height:1.65}
 .sources a{color:var(--green-dark);font-weight:700}
 #dau-an .cards{grid-template-columns:repeat(4,1fr)}
 #bo-doi .cards{grid-template-columns:repeat(3,1fr)}
 .flip-grid{grid-template-columns:repeat(4,1fr)}
 @media(max-width:1000px){#dau-an .cards{grid-template-columns:repeat(2,1fr)}#bo-doi .cards{grid-template-columns:repeat(2,1fr)}.flip-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:900px){.campaign{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.campaign{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){#dau-an .cards,#bo-doi .cards,.flip-grid,.tl-photos{grid-template-columns:1fr}.tl-photos img{height:auto}.cover-credit{top:76px;right:8px;left:8px;text-align:center}}
 
 /* Trắc nghiệm */
@@ -268,7 +268,7 @@ body.presenting .reveal{opacity:1;transform:none}
 .confetti{position:fixed;top:-14px;z-index:120;pointer-events:none;font-size:20px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.15}}
 
-@media(max-width:900px){
+@media(max-width:760px){
   nav.menu,.dots{display:none}
   .columns{columns:1}
   .poem-wrap,.tl-panel{grid-template-columns:1fr}
@@ -298,7 +298,7 @@ body.presenting .reveal{opacity:1;transform:none}
 .campaign figure{border:4px solid var(--gold)}
 .campaign img{padding:0;height:320px;max-height:none;object-fit:cover;object-position:center 35%;background:#f3e2c2}
 
-.poem{display:grid;grid-template-columns:1.12fr .88fr;gap:22px;align-items:center}
+.poem{display:grid;grid-template-columns:1.4fr .6fr;gap:22px;align-items:center}
 .poem-imgs{display:grid;gap:14px;position:relative}
 .poem-imgs figure{margin:0;border:3px solid var(--gold-soft);border-radius:16px;overflow:hidden;background:#fff8e8;box-shadow:0 14px 30px rgba(0,0,0,.35);cursor:zoom-in}
 .poem-imgs img{width:100%;height:168px;object-fit:cover}
@@ -490,7 +490,7 @@ body.presenting .reveal{opacity:1;transform:none}
   data-narration="Trang góc tư liệu và sáng tạo. Những hình ảnh lịch sử trong tờ báo là ảnh tư liệu thật, có chú thích và nguồn rõ ràng, để mỗi sự kiện đều có minh chứng. Cuối trang là thử thách trắc nghiệm: Em biết gì về ngày 22 tháng 12, mời các bạn cùng tham gia để kiểm tra kiến thức lịch sử của mình.">
   <span class="kicker">Trang 7 · Góc tư liệu — Sáng tạo</span>
   <h2 class="title">Ảnh tư liệu lịch sử và hoạt động của chúng em</h2>
-  <p class="lead">Lịch sử phải có minh chứng rõ ràng. Các ảnh dưới đây là ảnh tư liệu thật, giữ nguyên bố cục và nội dung, chỉ tăng nét nhẹ khi cần; mỗi ảnh đều ghi chú thích và nguồn. Nhấn vào ảnh để xem lớn hơn!</p>
+  <p class="lead">Lịch sử phải có minh chứng rõ ràng. Các ảnh dưới đây là ảnh tư liệu thật, không thay đổi nội dung gốc và nội dung, chỉ tăng nét nhẹ khi cần; mỗi ảnh đều ghi chú thích và nguồn. Nhấn vào ảnh để xem lớn hơn!</p>
   <div class="rule"></div>
   <div class="gallery reveal">
     <figure onclick="openLightbox(this)"><img src="assets/tu-lieu/1944-tuyen-the.jpg" alt="Võ Nguyên Giáp đọc Lời Tuyên thệ ngày 22/12/1944"><figcaption>Đồng chí Võ Nguyên Giáp đọc Lời Tuyên thệ trong ngày thành lập Đội Việt Nam Tuyên truyền Giải phóng quân, 22/12/1944. <b>Ảnh tư liệu TTXVN.</b></figcaption></figure>
@@ -514,7 +514,7 @@ body.presenting .reveal{opacity:1;transform:none}
 <!-- TRANG 8 · HẬU TRƯỜNG + THÔNG ĐIỆP -->
 <section class="page page-slide" id="thong-diep" data-name="Thông điệp"
   data-narration="Trang thông điệp của chúng em. Để làm nên tờ báo này, học sinh khối 9 đã cùng nhau sưu tầm tư liệu, viết bài, sáng tác thơ, vẽ tranh và thiết kế bằng công nghệ thông tin, dưới sự hướng dẫn của thầy Trần Đại Dương và cô Nguyễn Thị Hải Luyến. Nhân ngày 22 tháng 12, chúng em xin gửi những lời chúc tốt đẹp nhất tới các chú bộ đội trên mọi miền Tổ quốc.">
-  <span class="kicker">Trang 8 · Hậu trường — Thông điệp</span>
+  <span class="kicker">Trang 8 · Thông điệp — Lời chúc gửi các chú bộ đội</span>
   <h2 class="title">Chúng em đã làm tờ báo này như thế nào?</h2>
   <div class="rule"></div>
   <figure class="wide-img reveal">
@@ -585,7 +585,7 @@ body.presenting .reveal{opacity:1;transform:none}
       <div class="credit"><span>Trường</span><p>TH-THCS Phan Đình Phùng, xã Krông Á, tỉnh Đắk Lắk</p></div>
       <div class="credit"><span>Chủ đề</span><p>Tự hào truyền thống Quân đội nhân dân Việt Nam</p></div>
     </div>
-    <p class="sources"><b>Nguồn ảnh tư liệu:</b> TTXVN (Võ Nguyên Giáp đọc Lời Tuyên thệ 22/12/1944; Điện Biên Phủ; Phan Đình Giót; Tô Vĩnh Diện; Võ Nguyên Giáp; Trường Sa); Trần Mai Hưởng/TTXVN (xe tăng 846 tại Dinh Độc Lập, 30/4/1975); TTXVN (khẩu đội pháo tại Pháo đài Láng); Báo Quân đội nhân dân (bữa cơm trước trận Phai Khắt); Bảo tàng Lịch sử Quốc gia (chân dung phục dựng Bế Văn Đàn); Xuân Diện (bộ đội giúp dân Quảng Trị); Văn Hiếu/Báo Biên phòng (Chiến dịch 500 ngày đêm). Ảnh tư liệu được giữ nguyên bố cục, nội dung; chỉ tăng nét/độ tương phản nhẹ và nén dung lượng để đăng web. Tham khảo: <a href="https://nvsk.vnanet.vn/chien-thang-dien-bien-phu-thang-loi-cua-ban-linh-va-tri-tue-viet-nam-1-112282.vna" target="_blank" rel="noopener">TTXVN – Điện Biên Phủ</a>; <a href="https://baotintuc.vn/ve-buc-anh-xe-tang-tien-vao-dinh-doc-lap-post342318.html" target="_blank" rel="noopener">Báo Tin Tức – ảnh xe tăng 30/4/1975</a>; <a href="https://www.bienphong.com.vn/phat-huy-suc-manh-tong-hop-trong-tim-kiem-quy-tap-va-xac-dinh-danh-tinh-hai-cot-liet-si-post510583.html" target="_blank" rel="noopener">Báo Biên phòng – Chiến dịch 500 ngày đêm</a>; <a href="https://www.qdnd.vn/ho-so-su-kien/70-nam-quan-doi-nhan-dan-viet-nam-anh-hung/phai-khat-na-ngan-tran-dau-danh-thang-261470" target="_blank" rel="noopener">Báo Quân đội nhân dân – Phai Khắt, Nà Ngần</a>; <a href="https://www.qdnd.vn/xa-hoi/chien-dich-500-ngay-dem-tri-an-liet-si/thap-sang-hanh-trinh-tro-ve-cua-cac-anh-hung-liet-si-1048658" target="_blank" rel="noopener">Báo Quân đội nhân dân – Chiến dịch 500 ngày đêm</a>.</p>
+    <p class="sources"><b>Nguồn ảnh tư liệu:</b> TTXVN (Võ Nguyên Giáp đọc Lời Tuyên thệ 22/12/1944; Điện Biên Phủ; Phan Đình Giót; Tô Vĩnh Diện; Võ Nguyên Giáp; Trường Sa); Trần Mai Hưởng/TTXVN (xe tăng 846 tại Dinh Độc Lập, 30/4/1975); TTXVN (khẩu đội pháo tại Pháo đài Láng); Báo Quân đội nhân dân (bữa cơm trước trận Phai Khắt); Bảo tàng Lịch sử Quốc gia (chân dung phục dựng Bế Văn Đàn); Xuân Diện (bộ đội giúp dân Quảng Trị); Văn Hiếu/Báo Biên phòng (Chiến dịch 500 ngày đêm). Ảnh tư liệu được không thay đổi nội dung gốc, nội dung; chỉ tăng nét/độ tương phản nhẹ và nén dung lượng để đăng web. Tham khảo: <a href="https://nvsk.vnanet.vn/chien-thang-dien-bien-phu-thang-loi-cua-ban-linh-va-tri-tue-viet-nam-1-112282.vna" target="_blank" rel="noopener">TTXVN – Điện Biên Phủ</a>; <a href="https://baotintuc.vn/ve-buc-anh-xe-tang-tien-vao-dinh-doc-lap-post342318.html" target="_blank" rel="noopener">Báo Tin Tức – ảnh xe tăng 30/4/1975</a>; <a href="https://www.bienphong.com.vn/phat-huy-suc-manh-tong-hop-trong-tim-kiem-quy-tap-va-xac-dinh-danh-tinh-hai-cot-liet-si-post510583.html" target="_blank" rel="noopener">Báo Biên phòng – Chiến dịch 500 ngày đêm</a>; <a href="https://www.qdnd.vn/ho-so-su-kien/70-nam-quan-doi-nhan-dan-viet-nam-anh-hung/phai-khat-na-ngan-tran-dau-danh-thang-261470" target="_blank" rel="noopener">Báo Quân đội nhân dân – Phai Khắt, Nà Ngần</a>; <a href="https://www.qdnd.vn/xa-hoi/chien-dich-500-ngay-dem-tri-an-liet-si/thap-sang-hanh-trinh-tro-ve-cua-cac-anh-hung-liet-si-1048658" target="_blank" rel="noopener">Báo Quân đội nhân dân – Chiến dịch 500 ngày đêm</a>.</p>
   </div>
 </section>
 
