@@ -1222,6 +1222,8 @@ function trText(s){
   var m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);if(!m)return s;
   var core=m[2].replace(/\s+/g,' ');
   if(EN[core])return m[1]+EN[core]+m[3];
+  var q2=core.match(/^“([\s\S]+)”$/);if(q2&&EN[q2[1]])return m[1]+'“'+EN[q2[1]]+'”'+m[3];
+  var d2=core.match(/^— ([\s\S]+)$/);if(d2&&EN[d2[1]])return m[1]+'— '+EN[d2[1]]+m[3];
   var qm=core.match(/^Câu (\d+)\. ([\s\S]+)$/);
   if(qm&&EN[qm[2]])return m[1]+'Question '+qm[1]+'. '+EN[qm[2]]+m[3];
   var om=core.match(/^([A-D])\. ([\s\S]+)$/);
